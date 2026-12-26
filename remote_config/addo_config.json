@@ -1,20 +1,11 @@
 {
-  "configVersion": 1,
+  "configVersion": 3,
+  "note": "Ads and the $2.99 purchase hidden for now: not set up yet.",
   "defaults": {
-    "showAdBanner": true,
+    "showAdBanner": false,
     "showShareToUnlock": true,
-    "showWatchAdToUnlock": true,
-    "showRemoveAdsPurchase": true
+    "showWatchAdToUnlock": false,
+    "showRemoveAdsPurchase": false
   },
-  "rules": [
-    {
-      "note": "Example: the first release has no real ads yet, so hide ad features for 1.0.x.",
-      "minAppVersion": "1.0.0",
-      "maxAppVersion": "1.0.99",
-      "set": {
-        "showAdBanner": false,
-        "showWatchAdToUnlock": false
-      }
-    }
-  ]
+  "rules": []
 }

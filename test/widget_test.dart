@@ -13,6 +13,15 @@ import 'package:timezone/timezone.dart' as tz;
 
 void main() {
   // Falling petals never settle; keep backgrounds still in tests.
+  // Tests cover every feature, so switch them all on (the app ships with
+  // ad features off for now).
+  setUp(() {
+    AppConfig.showAdBanner = true;
+    AppConfig.showShareToUnlock = true;
+    AppConfig.showWatchAdToUnlock = true;
+    AppConfig.showRemoveAdsPurchase = true;
+  });
+
   setUpAll(() {
     SeasonBackground.animationsEnabled = false;
     rewardedAds = _InstantAd();

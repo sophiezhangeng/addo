@@ -9,18 +9,17 @@ import 'package:share_plus/share_plus.dart';
 String puzzleShareTitle(int target) => 'Can you make $target? · Addo puzzle';
 
 /// The message sent when a puzzle is shared. It never includes the answer.
+/// Kept short because the picture card already shows the puzzle; the
+/// numbers are spelled out only if the picture couldn't be made.
 String puzzleShareText({
   required List<int> numbers,
   required int target,
   String? where,
+  bool withPicture = true,
 }) =>
-    [
-      '🧮 Can you make $target?',
-      'Numbers: ${numbers.join(' · ')}',
-      'Use + − × ÷, each number at most once. No peeking at a calculator 😉',
-      if (where != null) '($where on Addo, a calm daily number game)'
-      else '(From Addo, a calm daily number game)',
-    ].join('\n');
+    withPicture
+        ? 'Can you make $target? Try it on Addo, a calm number game.'
+        : 'Can you make $target from ${numbers.join(', ')}? Try it on Addo, a calm number game.';
 
 /// Opens the share sheet anchored at [context]'s widget, sharing a picture
 /// card of the puzzle together with the text. Returns true when the player
@@ -34,7 +33,6 @@ Future<bool> sharePuzzle(
   final box = context.findRenderObject() as RenderBox?;
   final origin =
       box == null ? null : box.localToGlobal(Offset.zero) & box.size;
-  final text = puzzleShareText(numbers: numbers, target: target, where: where);
   final title = puzzleShareTitle(target);
 
   List<XFile>? files;
@@ -46,6 +44,8 @@ Future<bool> sharePuzzle(
   } catch (_) {
     files = null; // Fall back to text only.
   }
+  final text = puzzleShareText(
+      numbers: numbers, target: target, where: where, withPicture: files != null);
 
   try {
     final result = await SharePlus.instance.share(

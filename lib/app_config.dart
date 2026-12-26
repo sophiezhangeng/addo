@@ -18,17 +18,17 @@ class AppConfig {
       'https://raw.githubusercontent.com/SophieW/addo/main/remote_config/addo_config.json';
 
   /// The banner ad at the bottom of the result page, after a puzzle.
-  static bool showAdBanner = true;
+  static bool showAdBanner = false; // Off until real ads are connected.
 
   /// "Share to unlock": share the puzzle with a friend to see the answer.
   static bool showShareToUnlock = true;
 
   /// "Watch ad to unlock": watch a short ad to see the answer.
-  static bool showWatchAdToUnlock = true;
+  static bool showWatchAdToUnlock = false; // Off until real ads are connected.
 
   /// "No ads + free reveals · $2.99": the one-time purchase, both on the
   /// result page and in the ⋮ menu (with "Restore purchase").
-  static bool showRemoveAdsPurchase = true;
+  static bool showRemoveAdsPurchase = false; // Off until real purchases are set up.
 
   /// Which remote config is in effect (its "configVersion"), or null when
   /// running on the built-in defaults.
