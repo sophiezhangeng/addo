@@ -1,0 +1,20 @@
+{
+  "configVersion": 1,
+  "defaults": {
+    "showAdBanner": true,
+    "showShareToUnlock": true,
+    "showWatchAdToUnlock": true,
+    "showRemoveAdsPurchase": true
+  },
+  "rules": [
+    {
+      "note": "Example: the first release has no real ads yet, so hide ad features for 1.0.x.",
+      "minAppVersion": "1.0.0",
+      "maxAppVersion": "1.0.99",
+      "set": {
+        "showAdBanner": false,
+        "showWatchAdToUnlock": false
+      }
+    }
+  ]
+}
